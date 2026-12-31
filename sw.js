@@ -9,7 +9,7 @@ async function open(p){
   const h=await crypto.subtle.sign('HMAC',k.mac,E.encode('name\0'+p)),n=[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('').slice(0,40)
   const r=await fetch(BASE+'d/'+n,{cache:'no-cache'});if(!r.ok)return new Response('',{status:r.status})
   const b=await r.arrayBuffer(),c=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12),additionalData:E.encode(p)},k.aes,b.slice(12))
-  return new Response(c,{headers:{'content-type':TY[p.split('.').pop()]||'application/octet-stream','cache-control':'no-store'}})}
+  return new Response(c,{headers:{'content-type':TY[p.split('.').pop()]||'application/octet-stream','cache-control':/\.(webp|woff2)$/.test(p)?'private, max-age=86400':'no-store'}})}
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(u.origin!==location.origin||e.request.method!=='GET'||!u.pathname.startsWith(BASE+'baum/'))return
   const p=decodeURIComponent(u.pathname.slice(BASE.length+5)),q=p===''||p==='index.html'?'web/index.html':p.startsWith('daten/')?p:'seite/'+p
   e.respondWith(open(q).then(r=>r||Response.redirect(BASE)).catch(()=>q==='web/index.html'?Response.redirect(BASE+'?neu'):new Response('',{status:500})))})
