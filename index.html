@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Stammbaum</title>
+<style>
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;display:grid;place-items:center;padding:20px;font:18px/1.5 Georgia,"Times New Roman",serif;color:#2c1a0d;background:radial-gradient(ellipse at center,#f6ebcd 0,#ead9b2 55%,#cdb27a 100%)}
+form{width:min(430px,100%);padding:38px 32px 30px;background:#fbf3dc;border:2px solid #a67c33;outline:1px solid #a67c33;outline-offset:-9px;box-shadow:0 14px 40px #4a2f0f4d;text-align:center}
+svg{width:74px;height:74px;display:block;margin:0 auto 8px}
+h1{margin:0 0 6px;font-size:34px;font-weight:600;line-height:1.1;color:#6e1a1f}
+p{margin:0 0 20px;color:#5b3f22}label{display:block;text-align:left;margin-bottom:5px}
+input,button{width:100%;min-height:50px;font:inherit;border-radius:3px}
+input{padding:8px 12px;border:1px solid #8b6528;background:#fffaf0;color:inherit}
+button{margin-top:14px;border:1px solid #4d1115;background:#6e1a1f;color:#fbf3dc;cursor:pointer}button:hover{background:#85232a}button:disabled{opacity:.65;cursor:wait}
+:focus-visible{outline:3px solid #a67c33;outline-offset:2px}
+#m{min-height:27px;margin:12px 0 0;color:#8c1d18}
+</style></head><body>
+<form id="f"><svg viewBox="0 0 64 64" fill="none" stroke="#6e1a1f" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M32 58V30M32 42 19 31M32 38l13-11M24 58h16"/><circle cx="32" cy="18" r="11" fill="#7c8a4a" stroke="#4e5a2a"/><circle cx="16" cy="26" r="9" fill="#8d9a57" stroke="#4e5a2a"/><circle cx="48" cy="23" r="9" fill="#8d9a57" stroke="#4e5a2a"/></svg>
+<h1>Stammbaum</h1><p>Nur für die Familie. Len pre rodinu.</p>
+<label for="p">Passwort / Heslo</label><input id="p" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required>
+<button id="b">Öffnen / Otvoriť</button><div id="m" role="status"></div></form>
+<script>
+const $=i=>document.getElementById(i),E=new TextEncoder,hex=h=>Uint8Array.from(h.match(/../g),x=>parseInt(x,16))
+const say=t=>$('m').textContent=t
+const store=(mode,fn)=>new Promise((y,n)=>{const o=indexedDB.open('stammbaum',1);o.onupgradeneeded=()=>o.result.createObjectStore('k');o.onerror=()=>n(o.error);o.onsuccess=()=>{const d=o.result,t=d.transaction('k',mode),r=fn(t.objectStore('k'));t.oncomplete=()=>{d.close();y(r.result)};t.onerror=()=>{d.close();n(t.error)}}})
+const conf=()=>fetch('schloss.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('netz');return r.json()})
+const fits=async(c,k)=>{const b=hex(c.probe);try{await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12),additionalData:E.encode('probe')},k.aes,b.slice(12));return true}catch{return false}}
+const ok=()=>'serviceWorker'in navigator&&'indexedDB'in window&&crypto.subtle
+const go=async()=>{await navigator.serviceWorker.register('sw.js',{updateViaCache:'none'});await navigator.serviceWorker.ready;location.replace('baum/')}
+const old=()=>say('Dieser Browser kann die Seite nicht öffnen. Bitte normal in Chrome, Safari oder Edge öffnen, nicht im privaten Fenster. / Otvorte prosím v bežnom okne prehliadača.')
+if(!ok())old()
+else if(!location.search.includes('neu'))store('readonly',s=>s.get('k')).then(async k=>{if(k&&await fits(await conf(),k)){say('Wird geöffnet …');await go()}}).catch(()=>{})
+$('f').onsubmit=async e=>{e.preventDefault();if(!ok())return old();$('b').disabled=true;say('Wird geprüft … / Overuje sa …')
+  try{const c=await conf(),m=await crypto.subtle.importKey('raw',E.encode($('p').value.trim()),'PBKDF2',false,['deriveBits'])
+    const b=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:hex(c.salz),iterations:c.runden},m,512))
+    const k={aes:await crypto.subtle.importKey('raw',b.slice(0,32),'AES-GCM',false,['decrypt']),mac:await crypto.subtle.importKey('raw',b.slice(32),{name:'HMAC',hash:'SHA-256'},false,['sign'])}
+    if(!await fits(c,k)){say('Das Passwort stimmt nicht. / Nesprávne heslo.');$('p').select();return}
+    await store('readwrite',s=>s.put(k,'k'));say('Wird geöffnet … / Otvára sa …');await go()}
+  catch(x){x.message==='netz'?say('Keine Verbindung. Bitte noch einmal versuchen. / Skúste znova.'):old()}finally{$('b').disabled=false}}
+</script></body></html>
