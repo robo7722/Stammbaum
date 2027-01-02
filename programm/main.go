@@ -286,7 +286,7 @@ func (l *lager) ausNetz() error {
 	return l.setz(i, roh)
 }
 
-const warten = `<!DOCTYPE html><html lang="de"><meta charset="utf-8"><meta http-equiv="refresh" content="4"><title>Stammbaum</title><body style="margin:0;height:100vh;display:grid;place-items:center;background:#ead9b2;color:#2c1a0d;font:20px/1.5 Georgia,serif;text-align:center"><div><h1 style="color:#6e1a1f">Stammbaum</h1><p>Die Daten werden geladen. Dafür ist einmal Internet nötig.</p><p>Údaje sa načítavajú. Raz je potrebný internet.</p></div>`
+const warten = `<!DOCTYPE html><html lang="sk"><meta charset="utf-8"><meta http-equiv="refresh" content="4"><title>Rodokmeň</title><body style="margin:0;height:100vh;display:grid;place-items:center;background:#ead9b2;color:#2c1a0d;font:20px/1.5 Georgia,serif;text-align:center"><div><h1 style="color:#6e1a1f">Rodokmeň</h1><p>Údaje sa načítavajú. Raz je potrebný internet.</p><p>Die Daten werden geladen. Dafür ist einmal Internet nötig.</p></div>`
 
 func (l *lager) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	h, _, err := net.SplitHostPort(r.Host)
@@ -320,9 +320,23 @@ func (l *lager) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		io.WriteString(w, warten)
 		return
 	}
-	// Die offene Seite fragt regelmäßig nach stand.txt: dabei im Hintergrund nach Neuem schauen
-	if p == "stand.txt" && time.Now().Unix()-l.geprüft.Load() > 60 {
-		go l.ausNetz()
+	// Die Seite fragt beim Öffnen und danach regelmäßig nach stand.txt: erst nach Neuem schauen, dann antworten.
+	// So lädt sie Inhalte und Gestaltung gleich in der neuen Fassung. Ohne Internet kommt der gespeicherte Stand
+	if p == "stand.txt" {
+		fertig := make(chan struct{})
+		go func() {
+			defer close(fertig)
+			if time.Now().Unix()-l.geprüft.Load() > 60 {
+				l.ausNetz()
+			}
+			l.holt.Lock()
+			l.holt.Unlock()
+		}()
+		select {
+		case <-fertig:
+		case <-time.After(20 * time.Second):
+		}
+		i = l.stand()
 	}
 	if p == "inhalt.json" {
 		w.Header().Set("Content-Type", typen[".json"])

@@ -19,7 +19,7 @@ git add -A && git commit -m "Stand aktualisiert" && git push
 
 ## Programm für Windows
 
-`programm/stammbaum.exe` zeigt dieselben verschlüsselten Dateien offline und holt neue Stände von der Seite. Die Seite hängt beim Herunterladen alle Dateien aus `inhalt.json` an das Programm an (Knopf „Sichern“). `inhalt.json` schreibt `tresor.py sperren` selbst.
+`programm/stammbaum.exe` zeigt dieselben verschlüsselten Dateien offline und holt neue Stände von der Seite. Die Seite hängt beim Herunterladen alle Dateien aus `inhalt.json` an das Programm an (Knopf „Sichern“) und speichert es als `Rodokmeň.exe`. Auch die Gestaltung liegt in diesen Dateien, das Programm übernimmt sie beim Start von selbst. Nur Änderungen an `programm/` selbst brauchen ein neues Herunterladen. `inhalt.json` schreibt `tresor.py sperren` selbst.
 
 Nach Änderungen an `programm/main.go` neu bauen und danach `sperren` ausführen:
 
