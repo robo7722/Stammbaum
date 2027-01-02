@@ -16,3 +16,15 @@ python werkzeug/tresor.py entsperren ../klartext   # vorher immer git pull
 python werkzeug/tresor.py sperren ../klartext
 git add -A && git commit -m "Stand aktualisiert" && git push
 ```
+
+## Programm für Windows
+
+`programm/stammbaum.exe` zeigt dieselben verschlüsselten Dateien offline und holt neue Stände von der Seite. Die Seite hängt beim Herunterladen alle Dateien aus `inhalt.json` an das Programm an (Knopf „Sichern“). `inhalt.json` schreibt `tresor.py sperren` selbst.
+
+Nach Änderungen an `programm/main.go` neu bauen und danach `sperren` ausführen:
+
+```
+cd programm
+go run github.com/tc-hib/go-winres@v0.3.3 make --arch amd64
+GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -H windowsgui" -o stammbaum.exe .
+```

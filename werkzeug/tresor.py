@@ -7,7 +7,7 @@
 Das Passwort kommt aus der Umgebungsvariable STAMMBAUM_PW oder wird abgefragt.
 Klartext und Passwort nie committen.
 """
-import sys, os, json, hmac, hashlib, getpass, pathlib
+import sys, os, json, time, hmac, hashlib, getpass, pathlib
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -66,7 +66,16 @@ def sperren(src):
     for f in D.iterdir():
         if f.name not in keep: f.unlink()
     (ROOT / 'stand.txt').write_text(stand)
+    verzeichnis()
     print(len(files), 'Dateien verschluesselt, Stand', stand)
+
+def verzeichnis():
+    # Liste aller Dateien mit Pruefsumme, daraus baut und aktualisiert sich das Programm fuer Windows
+    paths = ['index.html', 'sw.js', 'schloss.json', 'stand.txt', 'programm/stammbaum.exe'] + [f'd/{f.name}' for f in D.iterdir()]
+    dateien = {p: hashlib.sha256((ROOT / p).read_bytes()).hexdigest() for p in sorted(paths)}
+    ziel = ROOT / 'inhalt.json'; alt = json.loads(ziel.read_text()) if ziel.exists() else {}
+    if alt.get('dateien') != dateien:
+        ziel.write_text(json.dumps({'zeit': max(int(time.time()), alt.get('zeit', 0) + 1), 'dateien': dateien}, separators=(',', ':')))
 
 def entsperren(dst):
     c = json.loads(CONF.read_text()); a, k = keys(bytes.fromhex(c['salz']), c['runden']); dst = pathlib.Path(dst)
