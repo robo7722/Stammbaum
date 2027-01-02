@@ -1,20 +1,26 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <title>Stammbaum</title>
+<link rel="icon" type="image/png" href="icon.png"><link rel="apple-touch-icon" href="touch.png">
 <style>
+@font-face{font-family:"Cormorant Garamond";font-weight:700;font-display:swap;src:url(schrift/cormorant-garamond-latin.woff2) format("woff2");unicode-range:U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+2000-206F}
+@font-face{font-family:"Cormorant Garamond";font-weight:700;font-display:swap;src:url(schrift/cormorant-garamond-latin-ext.woff2) format("woff2");unicode-range:U+100-130,U+132-151,U+154-2BA}
+@font-face{font-family:"EB Garamond";font-weight:400;font-display:swap;src:url(schrift/eb-garamond-latin.woff2) format("woff2");unicode-range:U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+2000-206F}
+@font-face{font-family:"EB Garamond";font-weight:400;font-display:swap;src:url(schrift/eb-garamond-latin-ext.woff2) format("woff2");unicode-range:U+100-130,U+132-151,U+154-2BA}
+@font-face{font-family:"Grenze Gotisch";font-weight:600;font-display:swap;src:url(schrift/grenze-gotisch-latin.woff2) format("woff2");unicode-range:U+0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+2000-206F}
 *{box-sizing:border-box}html,body{height:100%}
-body{margin:0;display:grid;place-items:center;padding:20px;font:18px/1.5 Georgia,"Times New Roman",serif;color:#2c1a0d;background:radial-gradient(ellipse at center,#f6ebcd 0,#ead9b2 55%,#cdb27a 100%)}
-form{width:min(430px,100%);padding:38px 32px 30px;background:#fbf3dc;border:2px solid #a67c33;outline:1px solid #a67c33;outline-offset:-9px;box-shadow:0 14px 40px #4a2f0f4d;text-align:center}
-svg{width:74px;height:74px;display:block;margin:0 auto 8px}
-h1{margin:0 0 6px;font-size:34px;font-weight:600;line-height:1.1;color:#6e1a1f}
+body{margin:0;display:grid;place-items:center;padding:20px;font:18px/1.45 "EB Garamond",Georgia,serif;color:#2c1a0d;background:radial-gradient(ellipse at center,#f6ebcd 0,#ead9b2 55%,#cdb27a 100%)}
+form{width:min(400px,100%);padding:32px 28px 20px;background:#fbf3dc;border:1px solid #8d6a35;outline:1px solid #c9a55f;outline-offset:2px;border-radius:3px;box-shadow:0 14px 40px #4a2f0f4d;text-align:center}
+img{display:block;margin:0 auto 12px}
+h1{margin:0 0 4px;font:600 36px/1.1 "Grenze Gotisch","Cormorant Garamond",serif;color:#6e1a1f}
 p{margin:0 0 20px;color:#5b3f22}label{display:block;text-align:left;margin-bottom:5px}
-input,button{width:100%;min-height:50px;font:inherit;border-radius:3px}
-input{padding:8px 12px;border:1px solid #8b6528;background:#fffaf0;color:inherit}
-button{margin-top:14px;border:1px solid #4d1115;background:#6e1a1f;color:#fbf3dc;cursor:pointer}button:hover{background:#85232a}button:disabled{opacity:.65;cursor:wait}
-:focus-visible{outline:3px solid #a67c33;outline-offset:2px}
+input,button{width:100%;min-height:50px;border-radius:3px}
+input{padding:8px 12px;border:1px solid #8d6a35;background:#fffaec;color:inherit;font:inherit}
+button{margin-top:14px;border:1px solid #4d1115;background:#6e1a1f;color:#fff0cc;font:700 20px/1.1 "Cormorant Garamond",Georgia,serif;cursor:pointer}button:hover{background:#86262b}button:disabled{opacity:.65;cursor:wait}
+:focus-visible{outline:2px solid #6e1a1f;outline-offset:1px}
 #m{min-height:27px;margin:12px 0 0;color:#8c1d18}
 </style></head><body>
-<form id="f"><svg viewBox="0 0 64 64" fill="none" stroke="#6e1a1f" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M32 58V30M32 42 19 31M32 38l13-11M24 58h16"/><circle cx="32" cy="18" r="11" fill="#7c8a4a" stroke="#4e5a2a"/><circle cx="16" cy="26" r="9" fill="#8d9a57" stroke="#4e5a2a"/><circle cx="48" cy="23" r="9" fill="#8d9a57" stroke="#4e5a2a"/></svg>
+<form id="f"><img src="icon.png" alt="" width="104" height="104">
 <h1>Stammbaum</h1><p>Nur für die Familie. Len pre rodinu.</p>
 <label for="p">Passwort / Heslo</label><input id="p" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" required>
 <button id="b">Öffnen / Otvoriť</button><div id="m" role="status"></div></form>

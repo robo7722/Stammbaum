@@ -45,7 +45,7 @@ var (
 	port    = flag.Int("port", 47722, "erster Port")
 	stumm   = flag.Bool("ohne-fenster", false, "kein Fenster öffnen")
 	shaForm = regexp.MustCompile(`^[0-9a-f]{64}$`)
-	typen   = map[string]string{".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".json": "application/json", ".txt": "text/plain; charset=utf-8"}
+	typen   = map[string]string{".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".json": "application/json", ".txt": "text/plain; charset=utf-8", ".png": "image/png", ".woff2": "font/woff2"}
 )
 
 type lager struct {
