@@ -23,6 +23,8 @@ git add -A && git commit -m "Stand aktualisiert" && git push
 
 `programm/stammbaum.exe` zeigt dieselben verschlüsselten Dateien offline und holt neue Stände von der Seite. Die Seite hängt beim Herunterladen alle Dateien aus `inhalt.json` an das Programm an (Knopf „Sichern“) und speichert es als `Rodokmeň.exe`. Auch die Gestaltung liegt in diesen Dateien, das Programm übernimmt sie beim Start von selbst. Nur Änderungen an `programm/` selbst brauchen ein neues Herunterladen. `inhalt.json` schreibt `tresor.py sperren` selbst.
 
+Ohne Download geht es als installierte App (Chrome, Edge, Android, iPhone): `rodokmen.webmanifest`, `app-192.png`, `app-512.png`. `sw.js` legt dafür alle verschlüsselten Dateien aus `inhalt.json` auf dem Gerät ab und gleicht sie beim Öffnen ab.
+
 Nach Änderungen an `programm/main.go` neu bauen und danach `sperren` ausführen:
 
 ```

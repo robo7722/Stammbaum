@@ -71,7 +71,7 @@ def sperren(src):
 
 def verzeichnis():
     # Liste aller Dateien mit Pruefsumme, daraus baut und aktualisiert sich das Programm fuer Windows
-    paths = ['index.html', 'sw.js', 'schloss.json', 'stand.txt', 'icon.png', 'touch.png', *sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / 'schrift').iterdir()), 'programm/stammbaum.exe'] + [f'd/{f.name}' for f in D.iterdir()]
+    paths = ['index.html', 'sw.js', 'schloss.json', 'stand.txt', 'icon.png', 'touch.png', 'app-192.png', 'app-512.png', 'rodokmen.webmanifest', *sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / 'schrift').iterdir()), 'programm/stammbaum.exe'] + [f'd/{f.name}' for f in D.iterdir()]
     dateien = {p: hashlib.sha256((ROOT / p).read_bytes()).hexdigest() for p in sorted(paths)}
     ziel = ROOT / 'inhalt.json'; alt = json.loads(ziel.read_text()) if ziel.exists() else {}
     if alt.get('dateien') != dateien:
